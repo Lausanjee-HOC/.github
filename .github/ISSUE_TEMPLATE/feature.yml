@@ -1,0 +1,34 @@
+name: 需求 / 功能
+description: 提出新功能、流程改进或能力扩展
+type: Feature
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: 要解决什么问题 / 目标
+      description: 说明背景、痛点和期望结果（不写实现细节）。
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 验收标准
+      description: 写清做到什么算完成（可核对的行为、口径或边界，供开发与 AI 对齐）。
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: 优先级
+      options:
+        - P1 - 常规
+        - P0 - 紧急/阻塞
+        - P2 - 可延后
+      default: 0
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: 补充上下文（可选）
+      description: 关联 Issue（#编号）、设计稿、前置依赖，或明确不做的范围（Non-goal）。

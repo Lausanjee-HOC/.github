@@ -1,0 +1,38 @@
+name: 缺陷 / Bug
+description: 报告线上、预发或本地环境的异常行为
+type: Bug
+body:
+  - type: dropdown
+    id: env
+    attributes:
+      label: 发生环境
+      options:
+        - 生产 (prod)
+        - 预发 (preprod)
+        - 本地 / 测试
+      default: 0
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: 严重程度
+      options:
+        - P1 - 主流程受损
+        - P0 - 线上不可用/数据风险
+        - P2 - 局部异常/体验问题
+      default: 0
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: 现象与复现步骤
+      description: 实际现象、复现步骤、期望行为。
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 证据（可选）
+      description: 报错日志、截图、发生时间点（禁止粘贴密钥、Token 或真实敏感凭据）。
