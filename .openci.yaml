@@ -1,0 +1,14 @@
+project:
+  name: org-github-templates
+  owner: HaiYangBG1
+  department: platform
+  description: Organization default GitHub issue and pull request templates
+
+risk:
+  exposure: internet
+  data: [none]
+
+deploy:
+  - where: GitHub
+
+stack: other
