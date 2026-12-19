@@ -1,0 +1,113 @@
+name: 云资源开项 / 升配申请
+description: 申请新项目云端运行环境开项，或既有项目升配、扩容与特批资源
+title: "[云资源申请] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        申请前请先登录 ChickDev 查看 **[云资源申请与规格标准](https://chickdev.lxjchina.com.cn/docs/cloud-resources)**（含默认档位、升配条件与开项流程）。
+
+        - **OA 审批前置**：非组织所有者须先通过公司钉钉 OA 云资源审批，并在下方填写审批单号、上传脱敏后的终审通过截图；缺项由平台管理员受理时退回。
+        - **所有者例外**：组织所有者本人申请（非代他人提交）免 OA，审批单号与截图留空。
+        - **脱敏红线**：正文与截图严禁出现密钥、Token、密码及无关个人敏感信息（手机号、身份证号等请遮挡）。
+
+  - type: dropdown
+    id: request_type
+    attributes:
+      label: 申请类型
+      options:
+        - 新项目云环境开项
+        - 计算升配或实例扩容
+        - 独立数据库或存储特批
+        - 环境降配或下线回收
+      default: 0
+    validations:
+      required: true
+
+  - type: input
+    id: oa_approval_no
+    attributes:
+      label: 公司钉钉 OA 审批单号
+      description: 非组织所有者必填（代他人提交仍须填写）；组织所有者本人申请留空。管理员受理时核对，缺项退回。
+      placeholder: 填写钉钉 OA 审批编号
+    validations:
+      required: false
+
+  - type: upload
+    id: oa_approval_screenshot
+    attributes:
+      label: OA 审批通过截图（须脱敏）
+      description: 上传钉钉 OA 终审通过截图（须可见审批单号、申请事项/档位与通过状态；遮挡手机号等无关敏感信息）。组织所有者本人申请留空。
+      accept: ".png,.jpg,.jpeg,.webp"
+    validations:
+      required: false
+
+  - type: input
+    id: app_id
+    attributes:
+      label: ChickDev 应用 ID（appId）
+      description: 须已在 ChickDev 创建应用并完成本仓库 1:1 绑定。
+      placeholder: 例如 app-xxxxxxxx
+    validations:
+      required: true
+
+  - type: input
+    id: service_name
+    attributes:
+      label: 服务名（service.name）
+      description: 须与仓库根目录 deploy.yaml 中的 service.name 完全一致。
+      placeholder: 例如 my-service
+    validations:
+      required: true
+
+  - type: dropdown
+    id: exposure
+    attributes:
+      label: 访问面（exposure）
+      options:
+        - 仅内网（intranet）
+        - 预发内网 + 生产公网
+        - 预发与生产均公网（internet）
+      default: 0
+    validations:
+      required: true
+
+  - type: dropdown
+    id: resource_tier
+    attributes:
+      label: 申请资源档位
+      description: 所有新项目默认从起步档开始；高于起步档须在下方附监控或实测数据依据（档位定义见 ChickDev 文档）。
+      options:
+        - 起步档（默认）
+        - 高可用档（需附数据依据）
+        - 独立隔离档（需特批与数据依据）
+      default: 0
+    validations:
+      required: true
+
+  - type: input
+    id: admin_job_numbers
+    attributes:
+      label: 初始管理员工号
+      description: 填写首批系统管理员工号（多人用英文逗号分隔），须与 deploy.yaml 配置一致。
+      placeholder: 例如 00000001
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra_needs
+    attributes:
+      label: 域名需求、额外配置与升配数据依据（可选）
+      description: 说明是否需要公网访问域名、数据库/对象存储或额外密钥变量名（只写变量名，严禁写值）；申请高于起步档时须写明监控或预发实测依据。
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 已在 ChickDev 完成应用与本仓库 1:1 绑定，且 deploy.yaml 与 Dockerfile 已通过门禁检查
+          required: false
+        - label: 已完成脱敏确认，截图与正文中不包含密钥、Token、密码或无关个人敏感信息
+          required: false
