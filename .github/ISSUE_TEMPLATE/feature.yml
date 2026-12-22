@@ -13,7 +13,8 @@ body:
     id: acceptance
     attributes:
       label: 验收标准
-      description: 写清做到什么算完成（可核对的行为、口径或边界，供开发与 AI 对齐）。
+      description: 写清做到什么算完成（可核对的行为、口径或边界，供开发与 AI 对齐），每条一行。
+      value: "- [ ] "
     validations:
       required: true
   - type: textarea

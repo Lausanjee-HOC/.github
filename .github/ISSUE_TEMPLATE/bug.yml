@@ -35,7 +35,8 @@ body:
     id: acceptance
     attributes:
       label: 验收标准
-      description: 修好后应该看到什么结果。
+      description: 修好后应该看到什么结果，每条一行。
+      value: "- [ ] "
     validations:
       required: true
   - type: textarea
