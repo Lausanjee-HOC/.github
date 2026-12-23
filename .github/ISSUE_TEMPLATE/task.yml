@@ -1,0 +1,26 @@
+name: 工程事务 / Task
+description: 重构、文档、CI、升级、调研等不改变业务可见能力的工作
+type: Task
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: 要解决什么问题 / 目标
+      description: 说明现状、为什么要做和期望结果。
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 验收标准
+      description: 只写合并前可核对的结果，每条一行。
+      value: "- [ ] "
+    validations:
+      required: true
+  - type: textarea
+    id: non_goals
+    attributes:
+      label: 不做什么
+      description: 这次明确不处理的范围；没有写「无」。
+    validations:
+      required: true
